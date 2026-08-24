@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="black">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engenharia de Materiais (UEPG) - concorrência, cotas e salários</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="tema.js"></script>
+</head>
+<body class="pagina-curso" data-grupo="Engenharia de Materiais" data-instituicao="UEPG">
+  <a href="uepg.html" class="btn-voltar">← Voltar</a>
+
+  <header class="curso-header">
+    <h1 id="cursoTitulo">Engenharia de Materiais</h1>
+    <p id="cursoSubtitulo"></p>
+  </header>
+
+  <div class="metricas-curso" id="metricasCurso"></div>
+
+  <section class="grafico-container">
+    <h3>Candidatos inscritos por cota</h3>
+    <div style="height: 380px"><canvas id="graficoCandidatos"></canvas></div>
+  </section>
+
+  <section class="grafico-container">
+    <h3>Nota mínima de corte por cota</h3>
+    <div style="height: 380px"><canvas id="graficoNotas"></canvas></div>
+  </section>
+
+  <section class="info-card">
+    <span class="icone">📋</span>
+    <h3>Tabela completa</h3>
+    <p>Os dados detalhados do curso - vagas, cotas, candidatos por vaga, notas mínimas e salários - estão na tabela abaixo.</p>
+    <a href="#tabela" class="info-btn">Ver tabela ↓</a>
+  </section>
+
+  <section class="analise-card">
+    <h3>Análise</h3>
+    <div id="analiseTexto"></div>
+  </section>
+
+  <div class="titulo-tabela" id="tabela">
+    <h3>Concorrência por ano e cota</h3>
+  </div>
+
+  <div class="filtros-container">
+    <div>
+      <label for="filtroCota">Filtrar por cota:</label>
+      <select id="filtroCota"></select>
+    </div>
+    <div>
+      <label for="filtroAno">Filtrar por ano:</label>
+      <select id="filtroAno"></select>
+    </div>
+  </div>
+
+  <div class="tabela-container">
+    <table class="tabela-dados">
+      <thead>
+        <tr>
+          <th>ANO</th>
+          <th>CURSO</th>
+          <th>COTA</th>
+          <th>MODALIDADE</th>
+          <th>CANDIDATOS</th>
+          <th>VAGAS</th>
+          <th>CAND./VAGA</th>
+          <th>NOTA MÍN.</th>
+          <th>SALÁRIO MÉDIO*</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaCorpo"></tbody>
+    </table>
+  </div>
+
+  <div class="titulo-tabela">
+    <h3>Salários de referência</h3>
+  </div>
+
+  <div class="tabela-container">
+    <table class="tabela-dados">
+      <thead>
+        <tr>
+          <th>CARGO</th>
+          <th>SALÁRIO MÉDIO</th>
+          <th>REFERÊNCIA</th>
+        </tr>
+      </thead>
+      <tbody id="salariosCorpo"></tbody>
+    </table>
+  </div>
+
+  <p class="fonte-nota">* Salário médio mensal de referência da carreira, não do curso. Fonte indicada na tabela de salários.</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="bd.js"></script>
+  <script src="dados.js"></script>
+  <script src="curso.js"></script>
+</body>
+</html>
